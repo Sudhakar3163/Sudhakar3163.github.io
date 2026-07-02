@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sudhakar S. Dalawayi — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --accent: #1B3A5B;
+    --rule: #1B3A5B;
+    --muted: #555555;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ececec;
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 6mm 16mm 6mm 16mm;
+    background: white;
+    margin: 18px auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  /* HEADER */
+  .name {
+    font-family: 'EB Garamond', serif;
+    font-weight: 500;
+    font-size: 24pt;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin: 0 0 4px 0;
+    line-height: 1.1;
+  }
+  .contact {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    margin-bottom: 2px;
+  }
+  .contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .contact .sep {
+    color: #bbb;
+    margin: 0 6px;
+  }
+  .location {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .header {
+    border-bottom: 1.2pt solid var(--rule);
+    padding-bottom: 7px;
+    margin-bottom: 7px;
+  }
+
+  /* SECTIONS */
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 4px 0 3px 0;
+    padding-bottom: 2px;
+    border-bottom: 0.4pt solid var(--rule);
+  }
+
+  /* PROFILE */
+  .profile {
+    text-align: justify;
+    margin-bottom: 2px;
+  }
+  .profile strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ENTRY */
+  .entry {
+    margin-bottom: 4px;
+  }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .entry-title {
+    font-weight: 600;
+    font-size: 10.7pt;
+  }
+  .entry-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .entry-sub {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 10pt;
+    margin-bottom: 2px;
+  }
+  .entry-stack {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.6pt;
+    color: var(--muted);
+    margin-bottom: 3px;
+    letter-spacing: 0.01em;
+  }
+  .entry ul {
+    list-style: none;
+    margin: 2px 0 0 0;
+    padding: 0;
+  }
+  .entry ul li {
+    position: relative;
+    padding-left: 12px;
+    margin-bottom: 2px;
+    text-align: justify;
+  }
+  .entry ul li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 7pt;
+    top: 3px;
+  }
+
+  /* ACHIEVEMENT */
+  .ach {
+    margin-bottom: 4px;
+  }
+  .ach-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ach-title {
+    font-weight: 600;
+  }
+  .ach-title .rank {
+    color: var(--accent);
+    margin-right: 4px;
+  }
+  .ach-detail {
+    font-size: 10.1pt;
+    color: var(--ink);
+    margin-top: 0px;
+    text-align: justify;
+  }
+  .ach-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* E-Summit compact lines */
+  .esum {
+    margin-bottom: 3px;
+    font-size: 10.1pt;
+  }
+  .esum strong { font-weight: 600; }
+
+  /* SKILLS — flex-per-row so Chrome can flow it; grid is treated atomically in print */
+  .skills {
+    font-size: 10pt;
+  }
+  .skill-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 1px;
+    column-gap: 12px;
+  }
+  .skill-row .label {
+    flex: 0 0 130px;
+    font-family: 'Inter', sans-serif;
+    font-size: 8.8pt;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-top: 1px;
+  }
+  .skill-row .value {
+    flex: 1;
+    color: var(--ink);
+  }
+
+  /* EDUCATION compact */
+  .edu-compact {
+    font-size: 10.2pt;
+  }
+  .edu-compact .school {
+    font-weight: 600;
+  }
+
+  /* PRINT */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: white;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      min-height: auto;
+    }
+    .esum, .ach {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .skill-row {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1 class="name">Sudhakar S. Dalawayi</h1>
+    <div class="contact">
+      B.Tech, Computer Science &amp; Engineering <span class="sep">·</span>
+      IIT Dharwad <span class="sep">·</span>
+      Class of 2028
+    </div>
+    <div class="contact">
+      +91&nbsp;90372&nbsp;28517 <span class="sep">·</span>
+      <a href="mailto:cs24bt008@gmail.com">cs24bt008@gmail.com</a> <span class="sep">·</span>
+      <a href="https://github.com/Sudhakar3163">github.com/Sudhakar3163</a> <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/sudhakar-dalawayi-664b1b399">LinkedIn</a> <span class="sep">·</span>
+      <span class="location">Delhi, India</span>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <h2>Profile</h2>
+  <div class="profile">
+    Quant-focused CSE undergraduate at IIT Dharwad. <strong>Winner of the Ebullient
+    Securities quant problem statement at Inter IIT Tech Meet 2025</strong>, where I
+    was a core contributor to architecture and strategy design. Three further national
+    first-place finishes Feb–Mar 2026 across AI agents, geospatial decision systems, and
+    algorithm optimization. Currently building QUANTUM, a multi-agent NIFTY50 trading advisory engine.
+  </div>
+
+  <!-- EDUCATION -->
+  <h2>Education</h2>
+  <div class="edu-compact">
+    <div><span class="school">Indian Institute of Technology, Dharwad</span> — B.Tech, Computer Science &amp; Engineering, expected 2028.</div>
+    <div style="margin-top: 2px;"><em>Relevant coursework:</em> Probability &amp; Statistics, Linear Algebra, Data Structures &amp; Algorithms, Design &amp; Analysis of Algorithms, Computer Architecture, Automata Theory, Machine Learning.</div>
+  </div>
+
+  <!-- RESEARCH -->
+  <h2>Research</h2>
+  <div class="entry" style="margin-bottom: 0;">
+    <div class="entry-header">
+      <span class="entry-title">Research Intern — Prof. Dileep A. D. <span style="font-weight: 400; color: var(--muted); font-size: 9.5pt;">(Academic Dean, IIT Dharwad)</span></span>
+      <span class="entry-date">May 2026 – Present</span>
+    </div>
+    <div class="entry-sub">Department of Computer Science &amp; Engineering, IIT Dharwad</div>
+    <ul>
+      <li>Joined 11 May 2026; research direction currently under deliberation with supervisor.</li>
+    </ul>
+  </div>
+
+  <!-- PROJECTS -->
+  <h2>Selected Projects</h2>
+
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">QUANTUM — Multi-Agent Quantitative Trading Advisory (NIFTY50)</span>
+      <span class="entry-date">Ongoing</span>
+    </div>
+    <div class="entry-stack">Python · PyTorch · XGBoost · LightGBM · FastAPI · Zerodha Kite</div>
+    <ul>
+      <li>Architected a 25-model ensemble spanning ML and decision models — including a Temporal Fusion Transformer, BOCPD regime detector, GraphSAGE knowledge graph, LightGBM cross-sectional ranker, and XGBoost stacker — over a 90-feature pipeline spanning momentum, volatility, microstructure, and regime signals.</li>
+      <li>Engineered the risk and execution stack: walk-forward validation with purge and embargo, GARCH(1,1)–EVT volatility forecasting, Ledoit–Wolf shrinkage covariance, Hierarchical Risk Parity allocation, VIX-adjusted Kelly sizing, and Student-t copula tail dependence.</li>
+      <li>Wired into a real-time Zerodha WebSocket feed with three-tier price fallback, ATR-based dynamic stops, and a FastAPI advisory layer producing entry, target, stop, hold-duration, confidence, and rationale.</li>
+      <li>Built deterministic seeded backtests, day-by-day apples-to-apples simulation against held-out data, per-model attribution analytics, and supervisor diagnostics flagging convergence, overfitting, and signal quality.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Zerodha Live-Signal Telegram Bot</span>
+      <span class="entry-date">2025</span>
+    </div>
+    <div class="entry-stack">Python · Zerodha Kite Connect · Telegram Bot API</div>
+    <ul>
+      <li>Multi-ticker tick streaming, user-configurable threshold/% alerts, and automatic reconnect-on-disconnect to a personal Telegram channel via Kite WebSocket.</li>
+    </ul>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <h2>Competitions &amp; Achievements</h2>
+
+  <div class="ach">
+    <div class="ach-line">
+      <span class="ach-title"><span class="rank">1st Place</span> Inter IIT Tech Meet 2025 — Ebullient Securities Quant PS</span>
+      <span class="ach-date">Dec 2025</span>
+    </div>
+    <div class="ach-detail">Core member of architecture and strategy design. Built a trader model and architecture against Ebullient's proprietary data, parameters, and backtest harness.</div>
+  </div>
+
+  <div class="ach">
+    <div class="ach-line">
+      <span class="ach-title"><span class="rank">1st Place</span> Algorithm Optimization Challenge</span>
+      <span class="ach-date">Mar 2026</span>
+    </div>
+    <div class="ach-detail">Online cache-replacement under bounded capacity. Designed a Predicted-Belady eviction scorer combining 1st- and 2nd-order Markov transition probabilities, EWMA inter-arrival times, and decayed frequency; implemented in C++17 with custom buffered I/O, Schraudolph fast-exp approximation, coordinate compression, and register-pressure-aware hot-loop tuning. Iterated v2 → v7.</div>
+  </div>
+
+  <div class="ach">
+    <div class="ach-line">
+      <span class="ach-title"><span class="rank">1st Place</span> Aurora 2.0 — ISRO Problem Statement</span>
+      <span class="ach-date">Mar 2026</span>
+    </div>
+    <div class="ach-detail">Contributed frontend, dataset preparation, and output analysis to an adaptive geospatial decision-support system for mining-compliance monitoring on ISRO satellite data.</div>
+  </div>
+
+  <div class="ach">
+    <div class="ach-line">
+      <span class="ach-title"><span class="rank">1st Place</span> Nasiko AI Agent Build-a-thon</span>
+      <span class="ach-date">Feb 2026</span>
+    </div>
+    <div class="ach-detail">Built a sub-agentic workflow of 5 task-specialized agents, each handling a distinct HR operation, for end-to-end workflow optimization and employee assistance.</div>
+  </div>
+
+  <div class="esum"><strong>E-Summit, IIT Dharwad</strong> — <em>2024:</em> Prize winner, Find-the-Bug (corporate-finance forensics) and Enigma (startup design &amp; pitch). <em>2025:</em> Special Mention in Innovex 2.0, Find-the-Bug 3.0, and Board Room Battles.</div>
+
+  <!-- SKILLS -->
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div class="skill-row">
+      <div class="label">Languages</div>
+      <div class="value">Python (primary), C++17, SQL, Bash</div>
+    </div>
+    <div class="skill-row">
+      <div class="label">ML / Quant</div>
+      <div class="value">PyTorch, XGBoost, LightGBM, scikit-learn, statsmodels, PPO / RL, GraphSAGE, BiLSTM, GARCH(1,1)–EVT, Hierarchical Risk Parity, Kelly sizing, Student-t copulas</div>
+    </div>
+    <div class="skill-row">
+      <div class="label">Algorithms</div>
+      <div class="value">Online algorithms, Markov modeling, EWMA, performance-tuned C++</div>
+    </div>
+    <div class="skill-row">
+      <div class="label">Markets / Data</div>
+      <div class="value">Zerodha Kite Connect, NSE/BSE microstructure, walk-forward CV with purge &amp; embargo, backtesting</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
